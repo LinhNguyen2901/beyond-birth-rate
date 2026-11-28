@@ -6,6 +6,7 @@ import { addTooltip } from '../chartTooltip'
 import { measureColors, selectionColor } from '../chartColors'
 
 const historyMax = { fertility: 8, mortality: 500, education: 180 }
+const historyAxis = { fertility: 'Births per woman', gdp_pc: 'GDP (US$, log)', mortality: 'Deaths per 1,000', education: 'Enrollment (%)' }
 const countries = data.filter(d => d.year === 2024).sort((a, b) => a.country.localeCompare(b.country))
 const regions = [...new Set(data.map(d => d.region.trim()))].sort()
 const regionColor = d3.scaleOrdinal().domain(regions).range(d3.schemeTableau10)
@@ -63,10 +64,10 @@ export default function OverviewChart({ selectedCountry, onCountrySelect }) {
       [mortalityRef, history, 'mortality', 'Under-five deaths per 1,000'],
       [educationRef, educationHistory, 'education', 'Female secondary enrollment (%)'],
     ]) {
-      const svg = d3.select(ref.current).attr('viewBox', '0 0 300 150')
+      const svg = d3.select(ref.current).attr('viewBox', '0 0 300 170')
       svg.selectAll('*').remove()
-      const chart = svg.append('g').attr('transform', 'translate(42,10)')
-      const x = d3.scaleLinear().domain(key === 'education' ? [2001, 2023] : [1990, 2024]).range([0, 240])
+      const chart = svg.append('g').attr('transform', 'translate(60,10)')
+      const x = d3.scaleLinear().domain(key === 'education' ? [2001, 2023] : [1990, 2024]).range([0, 222])
       const y = key === 'gdp_pc'
         ? d3.scaleLog().domain([100, 300000]).range([105, 0])
         : d3.scaleLinear().domain([0, historyMax[key]]).range([105, 0])
@@ -82,7 +83,7 @@ export default function OverviewChart({ selectedCountry, onCountrySelect }) {
           .attr('cx', d => x(d.year)).attr('cy', d => y(d[key]))
           .attr('r', 3.5).attr('fill', measureColors[key])
         const focus = chart.append('circle').attr('r', 5).attr('fill', measureColors[key]).style('display', 'none')
-        const step = 240 / (key === 'education' ? 22 : 34)
+        const step = 222 / (key === 'education' ? 22 : 34)
         const hits = chart.selectAll('.trend-hit').data(rows).join('rect')
           .attr('class', 'trend-hit')
           .attr('x', d => x(d.year) - step / 2).attr('y', 0)
@@ -106,7 +107,10 @@ export default function OverviewChart({ selectedCountry, onCountrySelect }) {
           return `${d.country}, ${d.year}\n${title}: ${value}`
         })
       }
-      chart.append('text').attr('x', 0).attr('y', -1).text(label)
+      chart.append('text').attr('transform', 'rotate(-90)').attr('x', -52)
+        .attr('y', -45).attr('text-anchor', 'middle').text(historyAxis[key])
+      chart.append('text').attr('x', 111).attr('y', 150)
+        .attr('text-anchor', 'middle').text('Year')
     }
   }, [selectedCountry])
 
@@ -114,7 +118,7 @@ export default function OverviewChart({ selectedCountry, onCountrySelect }) {
     <section className="chart-card overview-card">
       <div className="overview-grid">
         <div>
-          <h2>A &nbsp; Across countries</h2>
+          <h2>A &nbsp; Fertility and income across countries</h2>
           <p>{year} · 182 countries</p>
           <label>Year: {year} <input type="range" min="1990" max="2024" value={year}
             onChange={e => setYear(Number(e.target.value))} /></label>

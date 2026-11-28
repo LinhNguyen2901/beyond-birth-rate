@@ -103,6 +103,7 @@ export default function CountryChangeChart({ initialIndicator: indicator = 'gdp'
   return (
     <section className="chart-card">
       <div className="chart-top">
+      <h2>Fertility change vs. {indicator === 'gdp' ? 'income' : indicator === 'mortality' ? 'child mortality' : 'female secondary enrollment'} change</h2>
       <p className="selection-note">Shaded area: {indicator === 'mortality' ? 'mortality and fertility both fell.' : indicator === 'gdp' ? 'income rose while fertility fell.' : 'enrollment rose while fertility fell.'}</p>
       {indicator === 'gdp' && <div className="change-range">
         <div role="group" aria-label="Income change range">

@@ -10,10 +10,10 @@ const educationTrend = d3.rollups(educationData, rows => d3.median(rows, d => d.
   .sort((a, b) => a.year - b.year)
 
 const measures = [
-  { key: 'fertility', title: 'Fertility', unit: 'Births per woman', color: measureColors.fertility },
-  { key: 'gdp_pc', title: 'GDP per person', unit: 'Constant 2015 US$', color: measureColors.gdp_pc },
-  { key: 'mortality', title: 'Under-five mortality', unit: 'Deaths per 1,000 live births', color: measureColors.mortality },
-  { key: 'education', title: 'Female secondary enrollment', unit: 'Gross enrollment (%)', color: measureColors.education },
+  { key: 'fertility', title: 'Fertility', unit: 'Births per woman', axis: 'Births per woman', color: measureColors.fertility },
+  { key: 'gdp_pc', title: 'GDP per person', unit: 'Constant 2015 US$', axis: 'GDP per person (US$)', color: measureColors.gdp_pc },
+  { key: 'mortality', title: 'Under-five mortality', unit: 'Deaths per 1,000 live births', axis: 'Deaths per 1,000', color: measureColors.mortality },
+  { key: 'education', title: 'Female secondary enrollment', unit: 'Gross enrollment (%)', axis: 'Enrollment (%)', color: measureColors.education },
 ]
 
 function TrendChart({ measure }) {
@@ -32,7 +32,7 @@ function TrendChart({ measure }) {
   }, [])
 
   useEffect(() => {
-    const margin = { top: 12, right: 20, bottom: 30, left: 48 }
+    const margin = { top: 12, right: 20, bottom: 42, left: 65 }
     const width = size.width - margin.left - margin.right
     const height = size.height - margin.top - margin.bottom
     const svg = d3.select(chartRef.current).attr('viewBox', `0 0 ${size.width} ${size.height}`)
@@ -52,6 +52,10 @@ function TrendChart({ measure }) {
     chart.append('g').call(d3.axisLeft(y).ticks(3).tickFormat(
       measure.key === 'gdp_pc' ? d3.format('~s') : d3.format('~g')
     ))
+    chart.append('text').attr('x', width / 2).attr('y', height + 38)
+      .attr('text-anchor', 'middle').text('Year')
+    chart.append('text').attr('transform', 'rotate(-90)').attr('x', -height / 2)
+      .attr('y', -52).attr('text-anchor', 'middle').text(measure.axis)
 
     chart.append('path').datum(chartData).attr('fill', measure.color).attr('opacity', 0.07)
       .attr('d', d3.area().x(d => x(d.year)).y0(height).y1(d => y(d[measure.key])))

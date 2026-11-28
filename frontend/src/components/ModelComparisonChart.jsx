@@ -55,6 +55,8 @@ export default function ModelComparisonChart() {
     chart.append('g').attr('transform', `translate(0, ${height})`)
       .call(d3.axisBottom(x).ticks(compact ? 3 : 5))
     chart.append('g').call(d3.axisLeft(y).tickFormat(name => labels[name]))
+    chart.append('text').attr('transform', 'rotate(-90)').attr('x', -height / 2)
+      .attr('y', -margin.left + 14).attr('text-anchor', 'middle').text('Model')
 
     const bars = chart.selectAll('rect').data(scores).join('rect')
       .attr('x', 0).attr('y', d => y(d.name))
@@ -88,6 +90,7 @@ export default function ModelComparisonChart() {
 
   return (
     <section className="chart-card model-card">
+      <h2>Average prediction error by model</h2>
       <div className="model-main">
         <div className="model-left">
           <div className="model-takeaway">

@@ -73,10 +73,10 @@ const axisLimits = {
 }
 
 const measures = [
-  { key: 'fertility', title: 'Fertility', unit: 'Births per woman' },
-  { key: 'gdp_pc', title: 'GDP per person', unit: 'Constant 2015 US$ · log scale' },
-  { key: 'mortality', title: 'Under-five mortality', unit: 'Deaths per 1,000 births' },
-  { key: 'education', title: 'Female secondary enrollment', unit: 'Gross enrollment (%)' },
+  { key: 'fertility', title: 'Fertility', unit: 'Births per woman', axis: 'Births per woman' },
+  { key: 'gdp_pc', title: 'GDP per person', unit: 'Constant 2015 US$ · log scale', axis: 'GDP per person (US$)' },
+  { key: 'mortality', title: 'Under-five mortality', unit: 'Deaths per 1,000 births', axis: 'Deaths per 1,000' },
+  { key: 'education', title: 'Female secondary enrollment', unit: 'Gross enrollment (%)', axis: 'Enrollment (%)' },
 ]
 
 export default function CaseComparisonChart() {
@@ -106,7 +106,7 @@ export default function CaseComparisonChart() {
     d3.select(chartsRef.current).selectAll('svg').each(function (_, index) {
       const measure = measures[index]
       const { width, height } = chartSize
-      const margin = { top: 8, right: 18, bottom: 30, left: 64 }
+      const margin = { top: 8, right: 18, bottom: 42, left: 72 }
       const plotWidth = width - margin.left - margin.right
       const plotHeight = height - margin.top - margin.bottom
       const svg = d3.select(this).attr('viewBox', `0 0 ${width} ${height}`)
@@ -127,6 +127,10 @@ export default function CaseComparisonChart() {
       chart.append('g').attr('transform', `translate(0, ${plotHeight})`)
         .call(d3.axisBottom(x).tickValues(width < 400 ? [2001, 2012, 2023] : [2001, 2010, 2020, 2023]).tickFormat(d3.format('d')))
       chart.append('g').call(d3.axisLeft(y).tickValues(yTicks).tickFormat(measure.key === 'gdp_pc' ? d3.format('~s') : d3.format('~f')))
+      chart.append('text').attr('x', plotWidth / 2).attr('y', plotHeight + 37)
+        .attr('text-anchor', 'middle').text('Year')
+      chart.append('text').attr('transform', 'rotate(-90)').attr('x', -plotHeight / 2)
+        .attr('y', -57).attr('text-anchor', 'middle').text(measure.axis)
 
       histories.forEach((history, countryIndex) => {
         const points = history.map(d => ({
