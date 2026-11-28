@@ -59,7 +59,6 @@
 .median-grid { display: grid; flex: 1; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0 10px; }
 .median-grid .median-panel { display: flex; flex-direction: column; position: relative; min-width: 0; min-height: 0; margin: 0; padding: 10px 14px 4px; border-top-width: 3px; }
 .median-panel h3 { margin: 0 0 3px; color: #17324a; font-size: 18px; }
-.median-panel .median-unit { color: #718398; font-size: 12px; }
 .median-panel .trend-values { margin-top: 4px; font-size: 12px; }
 .median-panel .trend-values strong { font-size: 17px; }
 .median-grid .median-panel svg { flex: 1; margin-top: 4px; width: 100%; height: 0; min-height: 0; max-width: none; min-width: 0; }
@@ -278,7 +277,6 @@
 .case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; height: min(78svh, 720px); margin-top: 10px; }
 .case-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 12px 14px; border: 1px solid #e2e9ef; border-radius: 12px; background: #fcfdfd; }
 .case-panel h3 { margin: 0 0 3px; color: #17324a; font-size: 17px; }
-.case-panel > p:first-of-type { color: #718398; font-size: 12px; }
 .case-panel svg { flex: 1; min-height: 0; height: 0; max-width: none; margin-top: 4px; }
 .case-method { margin-top: 10px; color: #718398; font-size: 12px; }
 .case-method summary { width: fit-content; cursor: pointer; }
@@ -429,7 +427,6 @@
 .hero-trend::before { position: absolute; inset: 0 0 auto; height: 4px; background: #1a7774; content: ''; }
 .hero-trend-label { color: #14757b; font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .hero-trend h2 { margin: 13px 0 4px; color: #25414b; font-size: 19px; font-weight: 720; line-height: 1.25; letter-spacing: -.025em; }
-.intro .hero-trend p { color: #637980; font-size: 13px; }
 .hero-trend-values { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
 .hero-trend-values span:not(.hero-trend-direction) { display: flex; flex-direction: column; gap: 1px; }
 .hero-trend-values strong { color: #213f49; font-size: clamp(31px, 3vw, 39px); font-weight: 750; line-height: 1; letter-spacing: -.05em; }

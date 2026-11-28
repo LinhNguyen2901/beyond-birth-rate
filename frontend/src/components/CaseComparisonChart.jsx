@@ -74,9 +74,9 @@ const axisLimits = {
 
 const measures = [
   { key: 'fertility', title: 'Fertility', unit: 'Births per woman', axis: 'Births per woman' },
-  { key: 'gdp_pc', title: 'GDP per person', unit: 'Constant 2015 US$ · log scale', axis: 'GDP per person (US$)' },
-  { key: 'mortality', title: 'Under-five mortality', unit: 'Deaths per 1,000 births', axis: 'Deaths per 1,000' },
-  { key: 'education', title: 'Female secondary enrollment', unit: 'Gross enrollment (%)', axis: 'Enrollment (%)' },
+  { key: 'gdp_pc', title: 'GDP per person', unit: 'Constant 2015 US$ · log scale', axis: 'GDP (2015 US$, log)' },
+  { key: 'mortality', title: 'Under-five mortality', unit: 'Deaths per 1,000 births', axis: 'Deaths per 1,000 births' },
+  { key: 'education', title: 'Female secondary enrollment', unit: 'Gross enrollment (%)', axis: 'Gross enrollment (%)' },
 ]
 
 export default function CaseComparisonChart() {
@@ -184,7 +184,6 @@ export default function CaseComparisonChart() {
         {measures.map(measure =>
           <div className="case-panel" key={measure.key}>
             <h3>{measure.title}</h3>
-            <p>{measure.unit}</p>
             <svg role="img" aria-label={`${measure.title} histories for ${pair.names.join(' and ')}`} />
             <div className="chart-tooltip" aria-hidden="true" />
             <p className="chart-readout" aria-live="polite">Hover or focus a point for its value.</p>

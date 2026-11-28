@@ -6,7 +6,7 @@ import { addTooltip } from '../chartTooltip'
 import { measureColors, selectionColor } from '../chartColors'
 
 const historyMax = { fertility: 8, mortality: 500, education: 180 }
-const historyAxis = { fertility: 'Births per woman', gdp_pc: 'GDP (US$, log)', mortality: 'Deaths per 1,000', education: 'Enrollment (%)' }
+const historyAxis = { fertility: 'Births per woman', gdp_pc: '2015 US$ (log)', mortality: 'Deaths per 1k births', education: 'Gross enrollment (%)' }
 const countries = data.filter(d => d.year === 2024).sort((a, b) => a.country.localeCompare(b.country))
 const regions = [...new Set(data.map(d => d.region.trim()))].sort()
 const regionColor = d3.scaleOrdinal().domain(regions).range(d3.schemeTableau10)

@@ -11,9 +11,9 @@ const educationTrend = d3.rollups(educationData, rows => d3.median(rows, d => d.
 
 const measures = [
   { key: 'fertility', title: 'Fertility', unit: 'Births per woman', axis: 'Births per woman', color: measureColors.fertility },
-  { key: 'gdp_pc', title: 'GDP per person', unit: 'Constant 2015 US$', axis: 'GDP per person (US$)', color: measureColors.gdp_pc },
-  { key: 'mortality', title: 'Under-five mortality', unit: 'Deaths per 1,000 live births', axis: 'Deaths per 1,000', color: measureColors.mortality },
-  { key: 'education', title: 'Female secondary enrollment', unit: 'Gross enrollment (%)', axis: 'Enrollment (%)', color: measureColors.education },
+  { key: 'gdp_pc', title: 'GDP per person', unit: 'Constant 2015 US$', axis: 'GDP (2015 US$)', color: measureColors.gdp_pc },
+  { key: 'mortality', title: 'Under-five mortality', unit: 'Deaths per 1,000 live births', axis: 'Deaths per 1,000 births', color: measureColors.mortality },
+  { key: 'education', title: 'Female secondary enrollment', unit: 'Gross enrollment (%)', axis: 'Gross enrollment (%)', color: measureColors.education },
 ]
 
 function TrendChart({ measure }) {
@@ -98,7 +98,6 @@ function TrendChart({ measure }) {
   return (
     <section className="chart-card median-panel" style={{ borderTopColor: measure.color }}>
       <h3>{measure.title}</h3>
-      <p className="median-unit">{measure.unit}</p>
       <p className="trend-values">{firstYear}: <strong>{format(firstValue)}{unit}</strong> &nbsp;→&nbsp; {lastYear}: <strong>{format(lastValue)}{unit}</strong> ({percentChange >= 0 ? '↑' : '↓'}{d3.format('.1f')(Math.abs(percentChange))}%)</p>
       <svg ref={chartRef} role="img" aria-label={`${measure.title} trend from ${firstYear} to ${lastYear}`} />
       <div className="chart-tooltip" aria-hidden="true" />

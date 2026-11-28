@@ -24,7 +24,7 @@ export default function HeroTrend() {
             <stop offset="100%" stopColor={measureColors.fertility} stopOpacity="0" />
           </linearGradient>
         </defs>
-        <text transform="rotate(-90)" x="-115" y="14" textAnchor="middle">Births per woman</text>
+        <text transform="rotate(-90)" x="-115" y="14" textAnchor="middle">Median births per woman</text>
         {[0, 2, 4].map(value => <g key={value}>
           <line className="hero-trend-grid" x1="60" x2="412" y1={y(value)} y2={y(value)} />
           <text x="52" y={y(value) + 4} textAnchor="end">{value}</text>
