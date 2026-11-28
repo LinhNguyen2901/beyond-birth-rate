@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, useScroll } from 'motion/react'
 import MedianTrends from './components/MedianTrends'
 import FertilityVsIndicatorScatterplot from './components/FertilityVsIndicatorScatterplot'
@@ -7,24 +7,73 @@ import CaseComparisonChart from './components/CaseComparisonChart'
 import ModelComparisonChart from './components/ModelComparisonChart'
 import OverviewChart from './components/OverviewChart'
 import ScrollStory from './components/ScrollStory'
+import HeroTrend from './components/HeroTrend'
 import './App.css'
+
+const chapters = [
+  'The big picture',
+  'Do countries follow the same pattern?',
+  'Follow one country',
+  'Did bigger development gains go with bigger fertility drops?',
+  'Similar development, different fertility paths',
+  'How well can we predict fertility?',
+]
 
 export default function App() {
   const [selectedCountry, setSelectedCountry] = useState('IND')
+  const [activeChapter, setActiveChapter] = useState(0)
+  const [showChapterProgress, setShowChapterProgress] = useState(false)
   const { scrollYProgress } = useScroll()
+
+  useEffect(() => {
+    const sections = [...document.querySelectorAll('.story-section')]
+    const intro = document.querySelector('.intro')
+    const updateChapter = () => {
+      const threshold = Math.min(window.innerHeight * 0.42, 420)
+      let current = 0
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= threshold) current = index
+      })
+      setActiveChapter(current)
+      setShowChapterProgress(intro.getBoundingClientRect().bottom <= 0)
+    }
+    updateChapter()
+    window.addEventListener('scroll', updateChapter, { passive: true })
+    window.addEventListener('resize', updateChapter)
+    return () => {
+      window.removeEventListener('scroll', updateChapter)
+      window.removeEventListener('resize', updateChapter)
+    }
+  }, [])
 
   return (
     <main className="page">
       <motion.div className="reading-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
       <header className="intro">
-        <div className="eyebrow">World Bank data · country-level analysis</div>
-        <h1>Beyond the Birth Rate</h1>
-        <p>How have fertility rates changed alongside income, child survival, and female secondary enrollment and where do countries differ?</p>
-        <p className="sample-note">Main sample: 182 countries, 1990-2024. Female Education: separate 2001-2023 sample.</p>
-        <p className="interaction-hint">Hover or focus charts for exact values.</p>
-        <a className="story-start" href="#section-1">Follow the story <span aria-hidden="true">↓</span></a>
-        <div className="intro-facts"><span><strong>182</strong> countries</span><span><strong>6</strong> chapters</span></div>
+        <div className="intro-cover">
+          <div className="intro-copy">
+            <h1>Beyond the Birth Rate</h1>
+            <p>How have fertility rates changed alongside income, child survival, and female secondary enrollment and where do countries differ?</p>
+            <p className="sample-note">Main sample: 182 countries, 1990-2024. Female Education: separate 2001-2023 sample.</p>
+            <p className="interaction-hint">Hover or focus charts for exact values.</p>
+            <a className="story-start" href="#section-1">Start exploring</a>
+          </div>
+          <HeroTrend />
+        </div>
+        <div className="intro-facts"><span><strong>182</strong> countries</span><span><strong>6</strong> sections</span></div>
       </header>
+
+      <nav className={`chapter-progress ${showChapterProgress ? 'is-visible' : ''}`} aria-label="Investigation progress">
+        <div className="progress-current"><span>Now exploring</span><strong>{chapters[activeChapter]}</strong></div>
+        <div className="progress-track">
+          {chapters.map((chapter, index) => (
+            <a key={chapter} href={`#section-${index + 1}`} aria-label={`Go to section ${index + 1}: ${chapter}`}
+              aria-current={activeChapter === index ? 'step' : undefined}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+            </a>
+          ))}
+        </div>
+      </nav>
 
       <section className="story-section" aria-labelledby="section-1">
         <div className="section-intro">

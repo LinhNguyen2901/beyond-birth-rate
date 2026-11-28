@@ -41,7 +41,7 @@ export default function ScrollStory({ steps, children }) {
               initial={reducedMotion ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: reducedMotion ? 0 : 0.45 }}>
-              <span className="step-count">{String(index + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}</span>
+              <span className="step-count">Finding {String(index + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}</span>
               {exploring && (wide || exploring.step === index) ? <>
                 <h3>Your selection</h3>
                 <p>You're viewing <strong>{exploring.label}</strong>. Resume the story to return to the example.</p>
@@ -72,8 +72,8 @@ export default function ScrollStory({ steps, children }) {
             {exploring && <button className="resume-story" type="button" onClick={resumeStory}>Resume story</button>}</div>
         </div>
         <div className="story-view-label"><span>{exploring ? 'EXPLORE MODE' : `STEP ${active + 1} / ${steps.length}`}</span><strong>{exploring ? exploring.label : steps[active].title}</strong></div>
-        <motion.div className="story-chart-stage" key={`${active}-${guideVersion}`} initial={reducedMotion ? false : { opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }} transition={{ duration: reducedMotion ? 0 : 0.45 }}>
+        <motion.div className="story-chart-stage" key={`${active}-${guideVersion}`} initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.4 }}>
           {children(steps[active], label => setExploring({ step: active, label }))}
         </motion.div>
       </div>}
