@@ -1,4 +1,4 @@
-import trend from '../data/fertility_trend.json'
+import trend from '../data/core_trends.json'
 import { measureColors } from '../chartColors'
 
 const first = trend[0]

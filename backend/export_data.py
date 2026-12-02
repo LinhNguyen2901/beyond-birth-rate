@@ -7,8 +7,6 @@ from sklearn.model_selection import GroupKFold
 
 root = Path(__file__).resolve().parents[1]
 input_file = root / "data/processed/country_year_panel.csv"
-output_file = root / "frontend/src/data/fertility_trend.json"
-
 data = pd.read_csv(input_file)
 period = data[data["year"].between(1990, 2024)]
 
@@ -16,16 +14,8 @@ complete_years = period.groupby("iso3")["core_complete"].sum()
 country_codes = complete_years[complete_years == 35].index
 sample = period[period["iso3"].isin(country_codes)]
 
-trend = sample.groupby("year")["fertility"].median()
-trend = trend.round(3).reset_index()
-
-output_file.parent.mkdir(parents=True, exist_ok=True)
-trend.to_json(output_file, orient="records", indent=2)
-
 print("Countries:", sample["iso3"].nunique())
 print("Country-year rows:", len(sample))
-print("Years in JSON:", len(trend))
-print("Saved:", output_file)
 
 scatter_data = sample[
     ["iso3", "country", "region", "year", "fertility", "gdp_pc", "mortality"]
