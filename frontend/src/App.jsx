@@ -88,8 +88,9 @@ export default function App() {
           <summary>Data collection and preprocessing</summary>
           <div>
             <p>I downloaded fertility, GDP per person, under-five mortality, and female secondary enrollment from the World Bank WDI API.</p>
-            <p>I removed regional totals and duplicates, then reshaped the data into one row per country and year. Missing values stayed blank; charts that need complete records use only those rows. I kept unusual values rather than automatically deleting outliers.</p>
-            <p>The main charts use 182 countries from 1990 to 2024. Female secondary enrollment uses a separate 2001–2023 sample.</p>
+            <p>I removed regional totals and duplicates, then reshaped the data into one row per country and year. I checked which countries had missing values and left those values blank rather than filling them in.</p>
+            <p>The main charts use 182 economies with fertility, income, and child mortality data for every year from 1990 to 2024. I left out 35 economies because some values were missing. Education has more missing values, so those charts use only years when all four measures are available from 2001 to 2023.</p>
+            <p>Using only complete data may favor countries with better reporting, so the results may not represent places with sparse data. I kept unusual values rather than automatically deleting outliers.</p>
             <p>Source: <a href="https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators">World Bank WDI</a> · License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
           </div>
         </details>
