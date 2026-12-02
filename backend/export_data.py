@@ -56,18 +56,6 @@ education[["iso3", "country", "region", "year", "fertility", "education"]].to_js
 print("Education rows:", len(education))
 print("Saved:", education_file)
 
-# Checked example from the notebook: Central African Republic and its five
-# closest same-region peers on 2001 log GDP, mortality, and education.
-peer_codes = ["CAF", "BFA", "RWA", "GIN", "MOZ", "TCD"]
-peer_history = data[
-    data["iso3"].isin(peer_codes) & data["year"].between(2001, 2023)
-]
-peer_file = root / "frontend/src/data/peer_history.json"
-peer_history[
-    ["iso3", "country", "year", "fertility", "gdp_pc", "mortality", "education"]
-].to_json(peer_file, orient="records", indent=2)
-print("Saved:", peer_file)
-
 # Recalculate the model comparison using the same settings as notebook section 5.
 model_data = data[data["year"].between(2001, 2023)].dropna(
     subset=["fertility", "gdp_pc", "mortality", "education"]
