@@ -49,7 +49,7 @@ export default function App() {
   return (
     <main className="page">
       <motion.div className="reading-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
-      <header className="intro">
+      <header className="intro" id="top">
         <div className="intro-cover">
           <div className="intro-copy">
             <h1>Beyond the Birth Rate</h1>
@@ -183,6 +183,10 @@ export default function App() {
           <p>Income, child survival, and female education reveal an important pattern in fertility, but every country's story is more complicated than a few factors can capture.</p>
         </div>
       </section>
+      <footer className="site-footer">
+        <span>Linh Nguyen · Beyond the Birth Rate · Data: World Bank WDI</span>
+        <a href="#top">Back to top</a>
+      </footer>
     </main>
   )
 }
