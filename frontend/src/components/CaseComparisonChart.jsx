@@ -9,21 +9,20 @@ const education = new Map(educationData.map(d => [`${d.iso3}-${d.year}`, d.educa
 const year2001 = new Map(data.filter(d => d.year === 2001).map(d => [d.iso3, d]))
 const year2023 = new Map(data.filter(d => d.year === 2023).map(d => [d.iso3, d]))
 
-const rows = [...year2001.values()].filter(start =>
-  year2023.has(start.iso3) &&
-  education.has(`${start.iso3}-2001`) &&
-  education.has(`${start.iso3}-2023`)
-).map(start => {
+const rows = []
+for (const start of year2001.values()) {
+  if (!year2023.has(start.iso3)) continue
+  if (!education.has(`${start.iso3}-2001`) || !education.has(`${start.iso3}-2023`)) continue
   const end = year2023.get(start.iso3)
-  return {
+  rows.push({
     start, end,
     values: [
       Math.log(start.gdp_pc), Math.log(end.gdp_pc),
       start.mortality, end.mortality,
       education.get(`${start.iso3}-2001`), education.get(`${start.iso3}-2023`),
     ],
-  }
-})
+  })
+}
 
 const spreads = rows[0].values.map((_, index) => d3.deviation(rows, d => d.values[index]))
 const cases = []
@@ -53,17 +52,24 @@ cases.sort((a, b) => b.growth - a.growth)
 const shortlist = []
 const used = new Set()
 for (const pair of cases) {
-  if (pair.codes.some(code => used.has(code))) continue
+  if (used.has(pair.codes[0]) || used.has(pair.codes[1])) continue
   shortlist.push(pair)
-  pair.codes.forEach(code => used.add(code))
+  used.add(pair.codes[0])
+  used.add(pair.codes[1])
   if (shortlist.length === 8) break
 }
 
-const selectedCodes = new Set(shortlist.flatMap(pair => pair.codes))
+const selectedCodes = new Set()
+for (const pair of shortlist) {
+  selectedCodes.add(pair.codes[0])
+  selectedCodes.add(pair.codes[1])
+}
 const chartYears = data.filter(d => selectedCodes.has(d.iso3) && d.year >= 2001 && d.year <= 2023)
 const educationYears = educationData.filter(d => selectedCodes.has(d.iso3) && d.year >= 2001 && d.year <= 2023)
 const maxFertility = d3.max(chartYears, d => d.fertility)
-const fertilityLimit = maxFertility <= 4 ? 4 : maxFertility <= 6 ? 6 : Math.ceil(maxFertility / 2) * 2
+let fertilityLimit = Math.ceil(maxFertility / 2) * 2
+if (maxFertility <= 4) fertilityLimit = 4
+else if (maxFertility <= 6) fertilityLimit = 6
 const gdpRange = d3.extent(chartYears, d => d.gdp_pc)
 const axisLimits = {
   fertility: [0, fertilityLimit],

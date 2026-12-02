@@ -21,8 +21,6 @@
 .story-stage-nav button { width: 29px; height: 29px; margin-left: 6px; border: 1px solid #c8dad7; border-radius: 50%; color: #52677b; background: white; cursor: pointer; }
 .story-stage-nav button[aria-pressed='true'] { background: #157d83; color: white; border-color: #157d83; }
 .story-stage-nav button:focus-visible { outline: 2px solid #d66a4f; outline-offset: 3px; }
-.story-stage-nav .resume-story, .step-copy .resume-story { width: auto; height: auto; padding: 7px 10px; border-radius: 7px; background: #17324a; color: #fff; font-size: 12px; }
-.step-copy .resume-story { margin-top: 18px; }
 .story-view-label { display: flex; align-items: center; gap: 16px; padding: 13px 18px; background: #234551; color: #fff; border-radius: 12px 12px 0 0; }
 .story-view-label span { flex: none; color: #a9e2d9; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
 .story-view-label strong { font-size: 15px; font-weight: 600; }
@@ -31,25 +29,15 @@
 .story-stage .chart-card h2 { font-size: 21px; }
 .story-stage .chart-card p { font-size: 13px; }
 .story-stage .chart-card svg { flex: 1; min-height: 0; width: 100%; max-width: none; height: auto; margin: 12px 0; }
-.story-stage .all-country-header { gap: 16px; }
-.story-stage .all-country-header p { font-size: 13px; }
-.story-stage .all-country-header select { width: 180px; }
-.story-stage .all-country-summary { margin-top: 16px; padding: 12px; }
-.is-stacked .story-step { margin-bottom: 24px; }
-.is-stacked .step-copy { max-width: 700px; margin-bottom: 20px; }
 @media (prefers-reduced-motion: reduce) {
   .step-copy { transition: none; }
 }
-
-.eyebrow { color: #1a7774; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 
 .reading-progress { position: fixed; inset: 0 0 auto; height: 4px; z-index: 30; background: #157d83; transform-origin: left; pointer-events: none; }
 @media (min-width: 1024px) and (max-height: 780px) {
   .story-stage .chart-card svg { margin-top: 8px; }
   .story-stage .chart-card { padding: 14px; }
   .story-stage .chart-card label, .story-stage .chart-card button { margin-top: 10px; padding: 6px 9px; font-size: 12px; }
-  .story-stage .all-country-summary { margin-top: 10px; padding: 8px 10px; }
-  .story-stage .opening-legend { margin-top: 10px; }
   .story-stage .chart-source { font-size: 11px; }
 }
 
