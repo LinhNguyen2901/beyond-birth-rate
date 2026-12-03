@@ -14,9 +14,6 @@ complete_years = period.groupby("iso3")["core_complete"].sum()
 country_codes = complete_years[complete_years == 35].index
 sample = period[period["iso3"].isin(country_codes)]
 
-print("Countries:", sample["iso3"].nunique())
-print("Country-year rows:", len(sample))
-
 scatter_data = sample[
     ["iso3", "country", "region", "year", "fertility", "gdp_pc", "mortality"]
 ]
@@ -24,16 +21,11 @@ scatter_data = sample[
 scatter_file = root / "frontend/src/data/country_year.json"
 scatter_data.to_json(scatter_file, orient="records", indent=2)
 
-print("Scatterplot rows:", len(scatter_data))
-print("Saved:", scatter_file)
-
 # Three yearly medians for the main 1990-2024 sample.
 trends = sample.groupby("year")[["fertility", "mortality", "gdp_pc"]].median()
 trends = trends.round(3).reset_index()
 trends_file = root / "frontend/src/data/core_trends.json"
 trends.to_json(trends_file, orient="records", indent=2)
-print("Saved:", trends_file)
-
 # Education is a separate 2001-2023 sample with all four indicators present.
 education = data[data["year"].between(2001, 2023)].dropna(
     subset=["fertility", "gdp_pc", "mortality", "education"]
@@ -43,9 +35,6 @@ education_file = root / "frontend/src/data/education_year.json"
 education[["iso3", "country", "region", "year", "fertility", "education"]].to_json(
     education_file, orient="records", indent=2
 )
-print("Education rows:", len(education))
-print("Saved:", education_file)
-
 # Recalculate the model comparison using the same settings as notebook section 5.
 model_data = data[data["year"].between(2001, 2023)].dropna(
     subset=["fertility", "gdp_pc", "mortality", "education"]
@@ -87,5 +76,3 @@ for name, columns in models.items():
 
 model_file = root / "frontend/src/data/model_scores.json"
 pd.DataFrame(scores).round(3).to_json(model_file, orient="records", indent=2)
-print("Model comparison rows:", len(scores))
-print("Saved:", model_file)
