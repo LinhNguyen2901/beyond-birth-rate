@@ -26,7 +26,8 @@ trends = sample.groupby("year")[["fertility", "mortality", "gdp_pc"]].median()
 trends = trends.round(3).reset_index()
 trends_file = root / "frontend/src/data/core_trends.json"
 trends.to_json(trends_file, orient="records", indent=2)
-# Education is a separate 2001-2023 sample with all four indicators present.
+
+# Education is a separate 2001-2023 sample
 education = data[data["year"].between(2001, 2023)].dropna(
     subset=["fertility", "gdp_pc", "mortality", "education"]
 )
@@ -35,7 +36,6 @@ education_file = root / "frontend/src/data/education_year.json"
 education[["iso3", "country", "region", "year", "fertility", "education"]].to_json(
     education_file, orient="records", indent=2
 )
-# Recalculate the model comparison using the same settings as notebook section 5.
 model_data = data[data["year"].between(2001, 2023)].dropna(
     subset=["fertility", "gdp_pc", "mortality", "education"]
 ).copy()
