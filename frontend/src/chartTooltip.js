@@ -1,6 +1,5 @@
 import * as d3 from 'd3'
 
-// Give D3 marks the same visible tooltip for mouse and keyboard focus.
 export function addTooltip(marks, svgElement, format) {
   const card = d3.select(svgElement.parentNode)
   const tooltip = card.select('.chart-tooltip')

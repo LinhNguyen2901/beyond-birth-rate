@@ -5,7 +5,6 @@ import educationData from '../data/education_year.json'
 import { addTooltip } from '../chartTooltip'
 import { measureColors } from '../chartColors'
 
-// Use all years for the axis ranges so points stay comparable as the year changes.
 const gdpRange = d3.extent(data, d => d.gdp_pc)
 // The highest value is 332.4; leave room around it without stretching to 500.
 const mortalityMax = 400
