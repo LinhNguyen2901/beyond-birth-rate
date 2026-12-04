@@ -29,7 +29,7 @@ export default function OverviewChart({ selectedCountry, onCountrySelect }) {
     const width = 575
     const height = 270
     const x = d3.scaleLog().domain(d3.extent(data, d => d.gdp_pc)).range([0, width])
-    const y = d3.scaleLinear().domain([0, 7.2]).range([height, 0])
+    const y = d3.scaleLinear().domain([0, 8]).range([height, 0])
 
     chart.append('g').attr('class', 'grid').call(d3.axisLeft(y).ticks(7).tickSize(-width).tickFormat(''))
     chart.append('g').attr('transform', `translate(0,${height})`).call(d3.axisBottom(x).ticks(5, '~s'))
